@@ -33,6 +33,22 @@ describe("Solicitudes", () => {
   it("guarda antes de notificar", async () => {
     await LeadService.create(input);
     expect(LeadModel.insert).toHaveBeenCalledWith(input);
+    await vi.waitFor(() => expect(LeadModel.claimPending).toHaveBeenCalled());
+    expect(vi.mocked(LeadModel.insert).mock.invocationCallOrder[0])
+      .toBeLessThan(vi.mocked(LeadModel.claimPending).mock.invocationCallOrder[0]);
+  });
+
+  it("si no se puede guardar, no se notifica ni se confirma", async () => {
+    vi.mocked(LeadModel.insert).mockRejectedValue(new Error("base caída"));
+    await expect(LeadService.create(input)).rejects.toThrow("base caída");
+    expect(LeadModel.claimPending).not.toHaveBeenCalled();
+  });
+
+  it("propaga los errores al cambiar estado y eliminar", async () => {
+    vi.mocked(LeadModel.updateStatus).mockRejectedValue(new Error("AP404"));
+    vi.mocked(LeadModel.remove).mockRejectedValue(new Error("AP404"));
+    await expect(LeadService.updateStatus("1", { status: "ganado" })).rejects.toThrow("AP404");
+    await expect(LeadService.remove("1")).rejects.toThrow("AP404");
   });
 
   it("descarta el spam del campo trampa sin guardar ni notificar", async () => {
@@ -43,7 +59,7 @@ describe("Solicitudes", () => {
   });
 
   it("si el correo falla, la solicitud se guarda igual y queda para reintento", async () => {
-    vi.mocked(LeadModel.claimPending).mockResolvedValue([pending]);
+    vi.mocked(LeadModel.claimPending).mockResolvedValueOnce([pending]);
     vi.mocked(mailer.sendMail).mockRejectedValue(new Error("SMTP caído"));
     await expect(LeadService.create(input)).resolves.toMatchObject({ id: "l1" });
     await vi.waitFor(() => expect(LeadModel.notifyFailure).toHaveBeenCalledWith("l1"));
@@ -51,7 +67,7 @@ describe("Solicitudes", () => {
   });
 
   it("envía el correo con los datos y marca la solicitud como notificada", async () => {
-    vi.mocked(LeadModel.claimPending).mockResolvedValue([pending]);
+    vi.mocked(LeadModel.claimPending).mockResolvedValueOnce([pending]);
     await NotificationService.processPending();
     const [subject, text] = vi.mocked(mailer.sendMail).mock.calls[0];
     expect(subject).not.toMatch(/[\r\n]/);

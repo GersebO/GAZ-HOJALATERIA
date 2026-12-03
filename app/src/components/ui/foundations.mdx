@@ -1,0 +1,17 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks'
+
+<Meta title="Fundamentos/Colores y tipografía" />
+
+# Fundamentos de GAZ Hojalatería
+
+Fondo oscuro con naranjo de marca, tomados del prototipo `gaz_hoja.html`. Los tokens viven en `src/app/globals.css`.
+
+<ColorPalette>
+  <ColorItem title="brand" subtitle="Acción principal y acentos" colors={['#ff6b00', '#ff8a33']} />
+  <ColorItem title="background / card" subtitle="Fondo y superficies" colors={['#0a0a0a', '#171717']} />
+  <ColorItem title="foreground / muted" subtitle="Texto" colors={['#e5e5e5', '#a3a3a3']} />
+  <ColorItem title="whatsapp" subtitle="Solo botones de WhatsApp" colors={['#25d366']} />
+  <ColorItem title="destructive" subtitle="Errores y eliminación" colors={['#f87171']} />
+</ColorPalette>
+
+Tipografía: **Inter** (cargada con `next/font`). Títulos en mayúsculas y peso 900.

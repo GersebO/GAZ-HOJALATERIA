@@ -33,7 +33,7 @@ Copia `api/.env.example` → `api/.env` y `app/.env.example` → `app/.env.local
 (en `api/`, antes `yarn db:migrate`).
 
 ## Verificación
-`node scripts/check-standards.mjs` · en `api/`: `yarn typecheck && yarn test` · en `app/`: `yarn typecheck && yarn lint && yarn test && yarn build-storybook`
+`node scripts/check-standards.mjs` · en `api/`: `yarn typecheck && yarn test && yarn test:db` (necesita Docker) · en `app/`: `yarn typecheck && yarn lint && yarn test && yarn build-storybook`
 (las historias necesitan `npx playwright install chromium`).
 `yarn test:e2e` crea y elimina datos: usarlo solo contra una base de prueba.
 

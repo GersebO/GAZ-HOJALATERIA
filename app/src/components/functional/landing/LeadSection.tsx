@@ -39,7 +39,7 @@ export const LeadSection: React.FC = () => {
       values={values}
       serviceOptions={LEAD_SERVICE_OPTIONS}
       errors={{ ...fieldErrors, ...localErrors }}
-      errorMessage={hasError ? `${errorMessage}. Tus datos siguen en el formulario.` : undefined}
+      errorMessage={hasError ? `${errorMessage.replace(/\.$/, '')}. Tus datos siguen en el formulario.` : undefined}
       fallback={offerWhatsapp ? {
         href: whatsappUrl({ origin: 'form', name: values.name, phone: values.phone, service: serviceName(values.service), message: values.message }),
         onClick: () => eventTrack({ type: 'whatsapp_click', origin: 'form', slug: null }),

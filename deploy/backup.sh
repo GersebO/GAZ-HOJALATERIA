@@ -22,5 +22,5 @@ docker compose --env-file api/.env exec -T db sh -c 'pg_dump -U "$POSTGRES_USER"
 mv "$DEST/db-$TS.sql.gz.tmp" "$DEST/db-$TS.sql.gz"
 tar -czf "$DEST/uploads-$TS.tar.gz.tmp" -C api uploads
 mv "$DEST/uploads-$TS.tar.gz.tmp" "$DEST/uploads-$TS.tar.gz"
-find "$DEST" -type f -mtime +14 -delete
+find "$DEST" -maxdepth 1 -type f \( -name 'db-*.sql.gz*' -o -name 'uploads-*.tar.gz*' \) -mtime +14 -delete
 echo "$(date -Is) respaldo $TS listo en $DEST"

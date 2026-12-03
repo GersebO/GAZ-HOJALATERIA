@@ -27,7 +27,9 @@ interface LeadListProps {
   statusOptions: { value: string; label: string }[]
   /** Guardando */
   isLoading?: boolean
+  /** Guardar estado y nota */
   onSave: (id: string, status: string, note: string) => void
+  /** Eliminar */
   onRemove: (id: string) => void
 }
 

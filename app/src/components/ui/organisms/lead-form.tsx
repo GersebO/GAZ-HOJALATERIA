@@ -26,7 +26,9 @@ interface LeadFormProps {
   isSending?: boolean
   /** Ruta del aviso de privacidad */
   privacyHref: string
+  /** Cambio de un campo */
   onChange: (name: keyof LeadFormValues, value: string) => void
+  /** Envío */
   onSubmit: () => void
 }
 

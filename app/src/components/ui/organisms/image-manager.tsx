@@ -10,8 +10,11 @@ interface ImageManagerProps {
   alt: string
   /** Subiendo o quitando */
   isLoading?: boolean
+  /** Cambio de la descripción */
   onAltChange: (alt: string) => void
+  /** Subir una foto */
   onUpload: (file: File) => void
+  /** Eliminar */
   onRemove: (id: string) => void
 }
 

@@ -1,5 +1,5 @@
 // src/routers/auth.ts
-// No tiene /register. Los usuarios se crean vía /users/upsert (protegido por admin).
+// No tiene /register. Los administradores se crean con "yarn create-admin".
 import { Router } from "express";
 import { authenticate } from "../middlewares/auth";
 import { authLimiter } from "../middlewares/rateLimiter";  // authLimiter vive en rateLimiter, no en auth

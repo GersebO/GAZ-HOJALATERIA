@@ -14,7 +14,9 @@ export interface ProjectRow {
 interface ProjectTableProps {
   /** Filas */
   rows: ProjectRow[]
+  /** Editar */
   onEdit: (id: string) => void
+  /** Eliminar */
   onRemove: (id: string) => void
 }
 

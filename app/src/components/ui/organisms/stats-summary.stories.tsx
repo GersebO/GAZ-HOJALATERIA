@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { expect, within } from 'storybook/test'
 import { StatsSummary } from './stats-summary'
 import source from './stats-summary.tsx?raw'
 
@@ -14,4 +15,9 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /** Comportamiento principal. */
-export const Playground: Story = {}
+export const Playground: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText('Clics a WhatsApp')).toBeVisible()
+  },
+}

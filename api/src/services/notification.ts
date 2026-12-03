@@ -39,7 +39,10 @@ export function buildEmail(lead: PendingLead): { subject: string; text: string }
  */
 export async function processPending(): Promise<void> {
   if (!mailConfigured()) return;
-  for (const lead of await LeadModel.claimPending(BATCH)) {
+  // Se reserva de a una: con un servidor lento la reserva no vence antes de enviarla
+  for (let sent = 0; sent < BATCH; sent++) {
+    const [lead] = await LeadModel.claimPending(1);
+    if (!lead) return;
     try {
       const { subject, text } = buildEmail(lead);
       await sendMail(subject, text);

@@ -39,11 +39,15 @@ describe("Rutas", () => {
   it("el panel exige sesión y rol administrador", async () => {
     for (const [method, url] of [
       ["get", "/api/v1/leads/getAll"], ["post", `/api/v1/leads/updateStatus/${id}`], ["delete", `/api/v1/leads/remove/${id}`],
-      ["get", "/api/v1/projects/getAllAdmin"], ["post", "/api/v1/projects/upsert"], ["get", "/api/v1/events/getSummary"],
+      ["get", "/api/v1/projects/getAllAdmin"], ["delete", `/api/v1/projects/remove/${id}`],
+      ["post", `/api/v1/projects/uploadImage/${id}`], ["delete", `/api/v1/projects/removeImage/${id}`], ["post", "/api/v1/projects/upsert"], ["get", "/api/v1/events/getSummary"],
     ] as const) {
       expect((await request(app)[method](url)).status, url).toBe(401);
     }
-    expect((await request(app).get("/api/v1/leads/getAll").set("Authorization", bearer("viewer"))).status).toBe(403);
+    for (const url of ["/api/v1/leads/getAll", "/api/v1/projects/getAllAdmin", "/api/v1/events/getSummary"]) {
+      expect((await request(app).get(url).set("Authorization", bearer("viewer"))).status, url).toBe(403);
+    }
+    expect((await request(app).delete("/api/v1/leads/remove/abc").set("Authorization", bearer())).status).toBe(400);
   });
 
   it("lista con filtros y paginación", async () => {

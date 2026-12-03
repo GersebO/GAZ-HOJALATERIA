@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { expect, within } from 'storybook/test'
 import { Wrench } from 'lucide-react'
 import { ServiceGrid } from './service-grid'
 import source from './service-grid.tsx?raw'
@@ -15,4 +16,9 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /** Comportamiento principal. */
-export const Playground: Story = {}
+export const Playground: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('link', { name: 'Cotizar Ductos y Canaletas por WhatsApp' })).toBeVisible()
+  },
+}

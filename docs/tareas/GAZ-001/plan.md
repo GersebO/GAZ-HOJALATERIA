@@ -100,4 +100,4 @@ Estas excepciones quedan anotadas en `AGENTS.md`.
 | CA-6 | Sin desplazamiento horizontal en celular (360 px) | E2E |
 
 ## Desviaciones aprobadas durante la implementación
-- (ninguna que requiera aprobación). Nota: el panel permite quitar un trabajo (`/projects/remove/:id`), como el botón "Quitar" del prototipo.
+- (ninguna que requiera aprobación). Tabla `app.users` en vez de `app.user` (palabra reservada). Se mide además la apertura de trabajos (`detail_open`), sin datos personales. Tras la revisión: migración `007_project_cleanup` (la 004 ya estaba aplicada en este servidor). Nota: el panel permite quitar un trabajo (`/projects/remove/:id`), como el botón "Quitar" del prototipo.
