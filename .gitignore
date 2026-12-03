@@ -1,0 +1,13 @@
+.claude/.state/
+.claude/settings.local.json
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+.next/
+storybook-static/
+coverage/
+api/uploads/
+*.log
+*.tsbuildinfo

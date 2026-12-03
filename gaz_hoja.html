@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAZ Hojalatería | Fabricación y Trabajos a Medida en Santiago</title>
+<meta name="description" content="Fabricación y trabajos de hojalatería a medida en Santiago. Cotiza por WhatsApp o formulario.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--o:#ff6b00;--bg:#0a0a0a;--d:#171717;--line:#2d2d2d;--mut:#a3a3a3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:#e5e5e5;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+h1,h2{text-transform:uppercase;font-weight:900;line-height:1.1;color:#fff}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);text-align:center;margin-bottom:40px}
+.o{color:var(--o)}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.95);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.brand{font-size:1.6rem;font-weight:900;color:#fff}
+.btn{display:inline-flex;gap:10px;align-items:center;justify-content:center;border:1px solid var(--o);background:var(--o);color:#111;font:800 1rem Inter,sans-serif;padding:13px 24px;border-radius:8px;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.wa{background:#25D366;border-color:#25D366}
+.btn.ghost{background:transparent;color:#fff;border-color:#555}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+header{text-align:center;padding:110px 0;background:radial-gradient(ellipse at top right,rgba(255,107,0,.25),transparent 55%)}
+header h1{font-size:clamp(2.1rem,7vw,4.5rem);margin-bottom:20px}
+header p{color:var(--mut);max-width:680px;margin:0 auto 32px;font-size:1.15rem}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:80px 0}
+.alt{background:var(--d);border-top:1px solid var(--line)}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.card:hover{border-color:var(--o)}
+.card>i{font-size:1.8rem;color:var(--o)}
+.card p{color:var(--mut);flex:1;font-size:.93rem}
+.link{color:var(--o);font-weight:800}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.filters button{background:none;border:1px solid #555;color:#ddd;border-radius:30px;padding:8px 16px;cursor:pointer;font:600 .85rem Inter,sans-serif}
+.filters button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#111}
+.show{overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(255,107,0,.16),transparent 60%)}
+.stage{position:relative;height:clamp(340px,52vw,520px);perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}
+.slide{position:absolute;top:0;left:50%;width:min(68vw,400px);height:100%;margin-left:calc(min(68vw,400px)/-2);border:1px solid #3a3a3a;border-radius:24px;overflow:hidden;padding:0;background:#222;cursor:pointer;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s}
+.slide img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.slide span{position:absolute;inset:auto 0 0;padding:60px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;font:900 1.25rem Inter,sans-serif;text-transform:uppercase;text-align:left}
+.slide.on{border-color:var(--o);box-shadow:0 30px 70px rgba(255,107,0,.28)}
+.hud{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:30px;padding:0 20px}
+.arrow{width:52px;height:52px;border-radius:50%;border:1px solid #555;background:none;color:#fff;font-size:1.2rem;cursor:pointer;flex:none}
+.arrow:hover{border-color:var(--o);color:var(--o)}
+.meta{width:min(320px,55vw);text-align:center;display:grid;gap:4px}
+.meta span{color:var(--mut);font-size:.85rem}
+.bar{height:3px;background:#333}.bar i{display:block;height:100%;background:var(--o);transition:width .5s}
+dialog{margin:auto;width:min(720px,94vw);max-height:92vh;background:var(--d);color:#eee;border:1px solid var(--line);border-radius:16px;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog>*{margin-bottom:12px}
+dialog img.main{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.thumbs{display:flex;gap:8px}
+.thumbs button{width:72px;padding:0;border:2px solid transparent;background:none;cursor:pointer}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+form{max-width:760px;margin:auto;background:var(--d);border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;gap:18px}
+label{display:grid;gap:6px;color:var(--mut);font-size:.9rem}
+input,select,textarea{width:100%;background:#262626;border:1px solid #444;border-radius:8px;color:#fff;padding:12px;font:inherit}
+[aria-invalid=true]{border-color:#f87171}
+.trap{position:absolute;left:-9999px}
+#e-lista{display:grid;gap:8px}#e-lista div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#e-lista button{background:none;border:1px solid #f87171;color:#f87171;border-radius:6px;padding:6px 10px;cursor:pointer}
+#estado{text-align:center;font-weight:600}
+#estado.ok{color:#4ade80}#estado.mal{color:#f87171}
+small{color:var(--mut)}
+footer{background:var(--d);border-top:1px solid var(--line);text-align:center;padding:40px 20px 100px;color:var(--mut)}
+.float{position:fixed;right:16px;bottom:16px;z-index:15;border-radius:40px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="#"><span class="o">GAZ</span> HOJALATERÍA</a><a class="btn" href="#contacto">Cotizar</a></div></nav>
+<header><div class="wrap">
+  <h1>Tu proyecto de<br><span class="o">hojalatería empieza aquí</span></h1>
+  <p>Fabricación y trabajos a medida para necesidades industriales y residenciales en Santiago.</p>
+  <div class="actions">
+    <a class="btn wa" data-wa="Hola, me gustaría cotizar un proyecto"><i class="fa-brands fa-whatsapp"></i> Cotiza por WhatsApp</a>
+    <a class="btn ghost" href="#servicios">Ver Servicios</a>
+  </div>
+</div></header>
+
+<section class="alt" id="servicios"><div class="wrap">
+  <h2>Nuestros <span class="o">Servicios</span></h2>
+  <div class="grid">
+    <article class="card"><i class="fa-solid fa-water"></i><h3>Ductos y Canaletas</h3><p>Fabricación a medida para ventilación y recolección de aguas lluvias.</p><a class="link" data-wa="Hola, me gustaría cotizar Ductos y Canaletas">Cotizar →</a></article>
+    <article class="card"><i class="fa-solid fa-fire-burner"></i><h3>Campanas y Parrillas</h3><p>Diseño y fabricación para quinchos y cocinas industriales.</p><a class="link" data-wa="Hola, me gustaría cotizar Campanas y Parrillas">Cotizar →</a></article>
+    <article class="card"><i class="fa-solid fa-house-chimney"></i><h3>Forros y Coronaciones</h3><p>Protección para techumbres y muros contra filtraciones.</p><a class="link" data-wa="Hola, me gustaría cotizar Forros y Coronaciones">Cotizar →</a></article>
+    <article class="card"><i class="fa-solid fa-box"></i><h3>Gabinetes y Lucarnas</h3><p>Estructuras protectoras e iluminación natural a la medida.</p><a class="link" data-wa="Hola, me gustaría cotizar Gabinetes y Lucarnas">Cotizar →</a></article>
+  </div>
+</div></section>
+
+<section id="trabajos" class="show">
+  <div class="wrap"><h2>Nuestros <span class="o">Trabajos</span></h2><div class="filters" id="filtros"></div></div>
+  <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Trabajos. Usa las flechas para avanzar"></div>
+  <div class="hud">
+    <button class="arrow" id="prev" aria-label="Anterior">←</button>
+    <div class="meta" aria-live="polite"><strong id="c-titulo"></strong><span id="c-num"></span><div class="bar"><i id="c-bar"></i></div></div>
+    <button class="arrow" id="next" aria-label="Siguiente">→</button>
+  </div>
+</section>
+
+<section id="editor" class="alt" hidden>
+  <form id="e-form">
+    <h3>Agregar fotos al carrusel</h3>
+    <label>Título *<input name="titulo" maxlength="80" required></label>
+    <label>Servicio<select name="servicio"><option value="ductos-canaletas">Ductos y Canaletas</option><option value="campanas-parrillas">Campanas y Parrillas</option><option value="forros-coronaciones">Forros y Coronaciones</option><option value="gabinetes-lucarnas">Gabinetes y Lucarnas</option></select></label>
+    <label>Material<input name="material" maxlength="80"></label>
+    <label>Descripción<textarea name="descripcion" maxlength="500" rows="3"></textarea></label>
+    <label>Fotos * (la primera es la portada)<input type="file" id="e-fotos" accept="image/jpeg,image/png,image/webp" multiple required></label>
+    <button class="btn" type="submit">Agregar al carrusel</button>
+    <div id="e-lista"></div>
+    <button class="btn wa" type="button" id="e-bajar">Descargar index.html con mis fotos</button>
+    <p id="e-msg" role="status">Los cambios se pierden al cerrar si no descargas el archivo.</p>
+  </form>
+</section>
+
+<section id="contacto"><div class="wrap">
+  <h2>¿Tienes un <span class="o">proyecto?</span></h2>
+  <form id="leadForm" novalidate>
+    <label>Nombre completo *<input name="nombre" autocomplete="name" maxlength="80" required></label>
+    <label>Teléfono / WhatsApp *<input name="telefono" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required></label>
+    <label>Servicio de interés<select name="servicio">
+      <option value="general">Hojalatería General / Otro</option>
+      <option value="ductos-canaletas">Ductos y Canaletas</option>
+      <option value="campanas-parrillas">Campanas y Parrillas</option>
+      <option value="forros-coronaciones">Forros y Coronaciones</option>
+      <option value="gabinetes-lucarnas">Gabinetes y Lucarnas</option>
+    </select></label>
+    <label>Detalles de tu proyecto<textarea name="mensaje" rows="4" maxlength="1000" placeholder="Medidas, materiales o la idea que tienes"></textarea></label>
+    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn wa" type="submit"><i class="fa-brands fa-whatsapp"></i> Enviar cotización por WhatsApp</button>
+    <p id="estado" role="status"></p>
+    <small>Se abrirá WhatsApp con tu mensaje escrito. Presiona enviar en el chat.</small>
+  </form>
+</div></section>
+
+<footer>
+  <p><strong>GAZ Hojalatería</strong></p>
+  <p>Avenida Central 316, El Bosque, Santiago · <a href="tel:+56982782490">+56 9 8278 2490</a></p>
+  <p><a class="link" href="https://instagram.com/hojalateriagaz" target="_blank" rel="noopener">Instagram @hojalateriagaz</a></p>
+  <p>© 2026 GAZ Hojalatería</p>
+</footer>
+<a class="btn wa float" aria-label="WhatsApp" data-wa="Hola, me gustaría cotizar un proyecto"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+
+<dialog id="detalle" aria-labelledby="d-titulo">
+  <button class="btn ghost" id="d-cerrar">Cerrar ✕</button>
+  <img class="main" id="d-img" alt="">
+  <div class="thumbs" id="d-thumbs"></div>
+  <h3 id="d-titulo"></h3><p id="d-desc"></p><p id="d-material"></p>
+  <a class="btn wa" id="d-wa">Cotizar algo similar</a>
+</dialog>
+
+<script type="application/json" id="datos">[{"slug": "canaletas", "servicio": "ductos-canaletas", "titulo": "Canaletas a medida", "material": "Por confirmar", "descripcion": "Recolección de aguas lluvias fabricada según las medidas del techo.", "fotos": []}, {"slug": "campana-quincho", "servicio": "campanas-parrillas", "titulo": "Campana para quincho", "material": "Por confirmar", "descripcion": "Campana de extracción de humo diseñada para el espacio de la parrilla.", "fotos": []}, {"slug": "coronacion", "servicio": "forros-coronaciones", "titulo": "Coronación de muro", "material": "Por confirmar", "descripcion": "Protección del borde superior del muro para evitar filtraciones.", "fotos": []}, {"slug": "gabinete", "servicio": "gabinetes-lucarnas", "titulo": "Gabinete metálico", "material": "Por confirmar", "descripcion": "Gabinete protector fabricado a la medida requerida.", "fotos": []}]</script>
+<script>
+const ORIGINAL = "<!DOCTYPE html>\n" + document.documentElement.outerHTML; // copia limpia para descargar
+const wa = (a, msg) => { a.href = "https://wa.me/56982782490?text=" + encodeURIComponent(msg); a.target = "_blank"; a.rel = "noopener"; };
+document.querySelectorAll("[data-wa]").forEach(a => wa(a, a.dataset.wa));
+const $ = id => document.getElementById(id);
+const vacia = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#262626"/><text x="200" y="155" fill="#999" font-family="sans-serif" font-size="20" text-anchor="middle">Foto pendiente</text></svg>');
+const foto = (img, src, alt) => { img.onerror = () => { img.onerror = null; img.src = vacia; }; img.src = src || vacia; img.alt = alt; };
+const nombres = {"":"Todos","ductos-canaletas":"Ductos y Canaletas","campanas-parrillas":"Campanas y Parrillas","forros-coronaciones":"Forros y Coronaciones","gabinetes-lucarnas":"Gabinetes y Lucarnas"};
+
+function abrir(p){
+  $("d-titulo").textContent = p.titulo; $("d-desc").textContent = p.descripcion; $("d-material").textContent = "Material: " + p.material;
+  foto($("d-img"), p.fotos[0], p.titulo);
+  const t = $("d-thumbs"); t.innerHTML = "";
+  if (p.fotos.length > 1) p.fotos.forEach((src, i) => {
+    const b = document.createElement("button"), img = document.createElement("img");
+    foto(img, src, `${p.titulo}, foto ${i+1}`); b.append(img); b.onclick = () => foto($("d-img"), src, img.alt); t.append(b);
+  });
+  wa($("d-wa"), `Hola, vi el trabajo "${p.titulo}" en la web y quiero cotizar algo similar`);
+  $("detalle").showModal();
+}
+$("d-cerrar").onclick = () => $("detalle").close();
+$("detalle").onclick = e => { if (e.target === $("detalle")) $("detalle").close(); };
+
+/* Carrusel 3D: arrastrar, flechas, teclado y clic para ver detalle */
+let slides = [], visibles = [], actual = 0, inicio = null, arrastrado = false;
+function ubicar(){
+  const n = slides.length;
+  slides.forEach((el, i) => {
+    const d = i - actual, a = Math.abs(d), s = Math.sign(d);
+    el.style.transform = `translateX(${d*62}%) translateZ(${-a*190}px) rotateY(${-s*Math.min(a,1)*38}deg)`;
+    el.style.opacity = a > 2 ? 0 : 1; el.style.pointerEvents = a > 2 ? "none" : "";
+    el.style.filter = a ? "brightness(.45)" : "none"; el.style.zIndex = 10 - a;
+    el.classList.toggle("on", !a); el.tabIndex = a ? -1 : 0;
+  });
+  $("c-titulo").textContent = n ? visibles[actual].titulo : "Pronto subiremos trabajos";
+  $("c-num").textContent = n ? `${actual+1} / ${n}` : "";
+  $("c-bar").style.width = n ? `${(actual+1)/n*100}%` : "0";
+}
+const ir = i => { actual = Math.max(0, Math.min(slides.length-1, i)); ubicar(); };
+const mover = paso => slides.length && ir((actual + paso + slides.length) % slides.length);
+$("prev").onclick = () => mover(-1);
+$("next").onclick = () => mover(1);
+const stage = $("stage");
+stage.onkeydown = e => { if (e.key === "ArrowLeft") mover(-1); if (e.key === "ArrowRight") mover(1); };
+stage.onpointerdown = e => { inicio = e.clientX; arrastrado = false; };
+addEventListener("pointerup", e => {
+  if (inicio === null) return;
+  const dx = e.clientX - inicio; inicio = null;
+  if (Math.abs(dx) > 40) { arrastrado = true; ir(actual - Math.sign(dx) * Math.max(1, Math.round(Math.abs(dx)/200))); }
+});
+addEventListener("pointercancel", () => inicio = null);
+
+const lista = JSON.parse($("datos").textContent);
+function pintar(filtro){
+  visibles = lista.filter(p => !filtro || p.servicio === filtro);
+  stage.innerHTML = "";
+  slides = visibles.map((p, i) => {
+    const b = document.createElement("button"), img = document.createElement("img"), s = document.createElement("span");
+    b.type = "button"; b.className = "slide"; foto(img, p.fotos[0], p.titulo); img.draggable = false; s.textContent = p.titulo;
+    b.append(img, s);
+    b.onclick = () => { if (arrastrado) { arrastrado = false; return; } i === actual ? abrir(p) : ir(i); };
+    stage.append(b); return b;
+  });
+  ir(Math.floor((slides.length - 1) / 2));
+}
+function filtrar(filtro){
+  [...$("filtros").children].forEach(c => c.setAttribute("aria-pressed", c.dataset.k === filtro));
+  pintar(filtro);
+}
+Object.entries(nombres).forEach(([k, n]) => {
+  const b = document.createElement("button"); b.textContent = n; b.dataset.k = k;
+  b.onclick = () => filtrar(k); $("filtros").append(b);
+});
+filtrar("");
+
+/* ---------- Modo edición: abrir el archivo con #editar al final ---------- */
+let cambios = false;
+const modo = () => $("editor").hidden = location.hash !== "#editar";
+addEventListener("hashchange", () => { modo(); if (!$("editor").hidden) $("editor").scrollIntoView(); });
+modo();
+addEventListener("beforeunload", e => { if (cambios) e.preventDefault(); });
+async function achicar(archivo){
+  const img = await createImageBitmap(archivo), k = Math.min(1, 1200 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = img.width * k; c.height = img.height * k;
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", .8);
+}
+function listar(){
+  $("e-lista").innerHTML = "";
+  lista.forEach(p => {
+    const d = document.createElement("div"), s = document.createElement("span"), b = document.createElement("button");
+    s.textContent = p.titulo; b.type = "button"; b.textContent = "Quitar";
+    b.onclick = () => { lista.splice(lista.indexOf(p), 1); cambios = true; listar(); filtrar(""); };
+    d.append(s, b); $("e-lista").append(d);
+  });
+}
+listar();
+$("e-form").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, boton = f.querySelector("[type=submit]"); boton.disabled = true;
+  try {
+    const fotos = [];
+    for (const a of $("e-fotos").files) fotos.push(await achicar(a));
+    lista.unshift({ ...Object.fromEntries(new FormData(f)), material: f.elements.material.value || "A consultar", fotos });
+    cambios = true; f.reset(); listar(); filtrar(""); ir(0);
+    $("e-msg").textContent = "Agregada. Descarga el archivo para no perder los cambios.";
+  } catch { $("e-msg").textContent = "No se pudo leer una foto. Usa JPG, PNG o WebP."; }
+  finally { boton.disabled = false; }
+};
+$("e-bajar").onclick = () => {
+  const datos = JSON.stringify(lista).replace(/</g, "\\u003c");
+  const html = ORIGINAL.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/, (m, ini, fin) => ini + datos + fin);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html], { type: "text/html" })); a.download = "index.html"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  cambios = false; $("e-msg").textContent = "Descargado. Reemplaza tu index.html por este archivo.";
+};
+
+/* Envío real por WhatsApp. El envío por correo está definido en la especificación. */
+const form = $("leadForm"), estado = $("estado");
+form.onsubmit = e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  form.querySelectorAll("[aria-invalid]").forEach(x => x.removeAttribute("aria-invalid"));
+  const mal = d.nombre.trim().length < 2 ? "nombre" : !/^(56)?[2-9]\d{8}$/.test(d.telefono.replace(/[\s()+.-]/g, "")) ? "telefono" : "";
+  if (mal) {
+    form.elements[mal].setAttribute("aria-invalid", "true"); form.elements[mal].focus();
+    estado.className = "mal"; estado.textContent = mal === "nombre" ? "Escribe tu nombre." : "Escribe un teléfono chileno, ej: +56 9 1234 5678.";
+    return;
+  }
+  const servicio = form.elements.servicio.selectedOptions[0].textContent;
+  const msg = `Hola, quiero una cotización.\nNombre: ${d.nombre.trim()}\nTeléfono: ${d.telefono}\nServicio: ${servicio}\nDetalles: ${d.mensaje.trim() || "-"}`;
+  window.open("https://wa.me/56982782490?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  estado.className = "ok"; estado.textContent = "Revisa WhatsApp y presiona enviar para completar tu solicitud.";
+};
+</script>
+</body>
+</html>
